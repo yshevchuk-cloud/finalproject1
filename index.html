@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER // Освітня система математики майбутнього</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Кінетичний фон із майбутнього: світлові хвилі, сканувальна сітка та орбіти -->
+  <div class="future-backdrop" aria-hidden="true">
+    <div class="holo-wave wave-a"></div>
+    <div class="holo-wave wave-b"></div>
+    <div class="scan-grid"></div>
+    <div class="pulse-node"></div>
+  </div>
+
+  <!-- Навігаційна панель у стилі HUD майбутнього -->
+  <header class="hud-topbar">
+    <div class="brand-cluster" data-view="home" role="button" tabindex="0">
+      <span class="holo-logo">◈</span>
+      <div class="brand-text">
+        <strong>AETHER<span class="brand-accent"> // OS</span></strong>
+        <small>VISUAL MATH LAB</small>
+      </div>
+    </div>
+
+    <nav class="hud-nav" role="tablist">
+      <button class="hud-tab active" data-view="home">01 · ПЛАТФОРМА</button>
+      <button class="hud-tab" data-view="curriculum">02 · ПРОГРАМА</button>
+      <button class="hud-tab" data-view="lesson">03 · ЛАБОРАТОРІЯ</button>
+    </nav>
+
+    <div class="hud-right">
+      <div class="hud-stepper" title="Прогрес проходження курсу">
+        <span class="step-dots" id="hudStepDots"></span>
+        <span class="mono-tag" id="hudStepCounter">00 / 12</span>
+      </div>
+
+      <button class="avatar-orb-btn" id="accountIconBtn" title="Акаунт, реєстрація та аналітика">
+        <span id="headerAvatarIcon">◈</span>
+        <span class="orb-badge" id="authStatusDot"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="hud-shell">
+    <!-- ==================== 1. ГОЛОВНА СТОРІНКА ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-matrix">
+        <div class="hero-copy anim-float-slow">
+          <div class="hud-chip">СИСТЕМА ВІЗУАЛЬНОГО ДОСЛІДЖЕННЯ · 5 КЛАС — 1 КУРС ВНЗ</div>
+          <h1 class="hero-display">
+            Математика у форматі<br>
+            <span class="holo-gradient">живого руху</span>
+          </h1>
+          <p class="hero-desc">
+            <strong>AETHER // OS</strong> — інтерактивна платформа нового покоління, де складні математичні ідеї не заучуються напам'ять, а досліджуються на екрані. Від дробів і відсотків 5-го класу до похідних, інтегралів та комплексних чисел 1-го курсу університету.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-holo" data-view="curriculum">Запустити програму тем →</button>
+            <button class="btn-glass" id="heroAuthActionBtn">Реєстрація через пошту</button>
+          </div>
+        </div>
+
+        <div class="glass-module hero-telemetry anim-float-delay">
+          <div class="module-top-line"></div>
+          <div class="module-header">
+            <span class="mono-tag">АРХІТЕКТУРА НАВЧАННЯ</span>
+            <span class="mono-tag">v2.6 // LIVE</span>
+          </div>
+          <div class="telemetry-list">
+            <div class="telemetry-row">
+              <span class="circle-idx">01</span>
+              <div>
+                <strong>Миттєва візуалізація формул</strong>
+                <p>Рухайте параметри та дивіться, як змінюється вершина, дотична, площа під кривою або вектор на комплексній площині.</p>
+              </div>
+            </div>
+            <div class="telemetry-row">
+              <span class="circle-idx">02</span>
+              <div>
+                <strong>Інтелектуальний розбір помилок</strong>
+                <p>Після кожної помилки система пояснює логічну причину та дає візуальну підказку для закріплення.</p>
+              </div>
+            </div>
+            <div class="telemetry-row">
+              <span class="circle-idx">03</span>
+              <div>
+                <strong>Графіки прогресу та відвідуваності</strong>
+                <p>У власному профілі будуються графік засвоєння рівнів та графік вашої щоденної активності.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 етапи курсу в стилі науково-технологічних карток -->
+      <div class="cycle-section">
+        <div class="section-bar">
+          <span class="mono-tag">НАВЧАЛЬНИЙ ЦИКЛ</span>
+          <h2>Чотири щаблі від школи до університету</h2>
+        </div>
+
+        <div class="cycle-grid">
+          <article class="glass-module cycle-card" data-jump-level="grade5_6">
+            <div class="module-top-line"></div>
+            <div class="cycle-badge">01</div>
+            <h3>5–6 класи · Основи</h3>
+            <p>Звичайні дроби, відсотки, координатна площина та симетрія точок.</p>
+            <span class="cycle-action">Відкрити теми →</span>
+          </article>
+
+          <article class="glass-module cycle-card" data-jump-level="grade7_9">
+            <div class="module-top-line"></div>
+            <div class="cycle-badge">02</div>
+            <h3>7–9 класи · Алгебра</h3>
+            <p>Лінійні функції, системи рівнянь, парабола та дискримінант.</p>
+            <span class="cycle-action">Відкрити теми →</span>
+          </article>
+
+          <article class="glass-module cycle-card" data-jump-level="grade10_11">
+            <div class="module-top-line"></div>
+            <div class="cycle-badge">03</div>
+            <h3>10–11 класи · Аналіз</h3>
+            <p>Тригонометричні хвилі, показникова функція, похідна й дотична.</p>
+            <span class="cycle-action">Відкрити теми →</span>
+          </article>
+
+          <article class="glass-module cycle-card" data-jump-level="uni_1">
+            <div class="module-top-line"></div>
+            <div class="cycle-badge">04</div>
+            <h3>1 курс ВНЗ · Вища</h3>
+            <p>Границі, визначений інтеграл (площа) та комплексні числа Аргана.</p>
+            <span class="cycle-action">Відкрити теми →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ПЕРЕЛІК ВСІХ ТЕМ ==================== -->
+    <section id="view-curriculum" class="view-section">
+      <div class="glass-module catalog-header">
+        <div class="module-top-line"></div>
+        <div>
+          <span class="mono-tag">ПОВНИЙ КАТАЛОГ ПРОГРАМИ</span>
+          <h2>Усі теми: від 5 класу до 1 курсу ВНЗ</h2>
+          <p class="muted">Оберіть рівень або знайдіть тему в пошуку. Натисніть на картку, щоб відкрити інтерактивну лабораторію.</p>
+        </div>
+
+        <div class="catalog-filters">
+          <input type="search" id="searchTopicInput" class="hud-input" placeholder="Пошук теми (парабола, інтеграл, комплексні)..." />
+          <div class="filter-row" id="levelChips">
+            <button class="hud-chip-btn active" data-level="all">Усі теми (12)</button>
+            <button class="hud-chip-btn" data-level="grade5_6">5–6 класи</button>
+            <button class="hud-chip-btn" data-level="grade7_9">7–9 класи</button>
+            <button class="hud-chip-btn" data-level="grade10_11">10–11 класи</button>
+            <button class="hud-chip-btn" data-level="uni_1">1 курс ВНЗ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="topics-grid" id="topicsGrid"></div>
+    </section>
+
+    <!-- ==================== 3. ЛАБОРАТОРІЯ ТЕМИ ==================== -->
+    <section id="view-lesson" class="view-section">
+      <div class="lesson-top-bar">
+        <button class="btn-glass btn-sm" data-view="curriculum">← Назад до каталогу тем</button>
+        <span class="mono-tag" id="lessonLevelLabel">РІВЕНЬ</span>
+      </div>
+
+      <div class="lesson-split">
+        <div class="glass-module theory-box">
+          <div class="module-top-line"></div>
+          <h2 id="lessonTitle">Назва теми</h2>
+          <p class="essence-text" id="lessonEssence"></p>
+          <p class="muted" id="lessonDetails"></p>
+        </div>
+
+        <div class="glass-module formula-box">
+          <div class="module-top-line"></div>
+          <span class="mono-tag">ЖИВА ФОРМУЛА</span>
+          <div class="formula-screen" id="liveFormulaDisplay"></div>
+          <div class="note-strip" id="lessonInsightNote"></div>
+        </div>
+      </div>
+
+      <div class="lab-layout">
+        <div class="glass-module lab-canvas-box">
+          <div class="module-top-line"></div>
+          <div class="lab-head">
+            <span class="mono-tag" id="cursorCoords">X: 0.00 | Y: 0.00</span>
+            <div class="lab-controls">
+              <label><input type="checkbox" id="chkKeyPoints" checked /> Ключові точки</label>
+              <label><input type="checkbox" id="chkTangent" /> Дотична</label>
+              <button class="btn-glass btn-sm" id="btnResetParams">Скинути</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="labCanvas"></canvas>
+          </div>
+
+          <div class="metrics-row" id="labMetricsStrip"></div>
+        </div>
+
+        <aside class="glass-module lab-params-box">
+          <div class="module-top-line"></div>
+          <span class="mono-tag">ПАРАМЕТРИ МОДЕЛІ</span>
+          <div id="slidersList" class="sliders-stack"></div>
+        </aside>
+      </div>
+
+      <!-- Тест і розбір помилок -->
+      <div class="glass-module quiz-card">
+        <div class="module-top-line"></div>
+        <div class="quiz-top">
+          <span class="mono-tag">ПЕРЕВІРКА РОЗУМІННЯ ТА АНАЛІЗ ПОМИЛОК</span>
+          <span class="mono-tag" id="quizCounter">Завдання 1</span>
+        </div>
+        <h3 id="quizPrompt">Питання</h3>
+        <div id="quizChoices" class="choices-grid"></div>
+
+        <div id="quizFeedbackBox" class="feedback-box hidden">
+          <strong id="feedbackHeading">Розбір</strong>
+          <p id="feedbackBody"></p>
+        </div>
+
+        <div class="quiz-bottom">
+          <button class="btn-glass btn-sm" id="btnCompleteTopic">Зарахувати тему ✓</button>
+          <button class="btn-holo btn-sm" id="btnNextQuestion">Наступне запитання →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ПРОФІЛЬ, ГРАФІКИ ПРОГРЕСУ ТА ВІДВІДУВАНОСТІ ==================== -->
+    <section id="view-profile" class="view-section">
+      <div class="profile-top-row">
+        <div class="glass-module identity-box">
+          <div class="module-top-line"></div>
+          <div class="user-row">
+            <div class="profile-avatar-lg" id="profileBigAvatar">◈</div>
+            <div>
+              <span class="mono-tag" id="profileEmailLabel">Гість · Не авторизовано</span>
+              <h2 id="profileNicknameDisplay">Дослідник</h2>
+              <p class="muted" id="profileBioText">Зареєструйтеся через пошту, щоб зберігати прогрес, нікнейм та іконку.</p>
+            </div>
+          </div>
+
+          <div class="editor-block">
+            <span class="mono-label">НАЛАШТУВАННЯ НІКНЕЙМУ ТА ІКОНКИ</span>
+            <div class="editor-inline">
+              <input type="text" id="editNicknameInput" class="hud-input" placeholder="Новий нікнейм" />
+              <button class="btn-holo btn-sm" id="saveProfileCustomizeBtn">Зберегти</button>
+            </div>
+            <div class="icon-row" id="iconPicker">
+              <button type="button" class="icon-choice active" data-icon="◈">◈</button>
+              <button type="button" class="icon-choice" data-icon="∑">∑</button>
+              <button type="button" class="icon-choice" data-icon="∫">∫</button>
+              <button type="button" class="icon-choice" data-icon="π">π</button>
+              <button type="button" class="icon-choice" data-icon="∞">∞</button>
+              <button type="button" class="icon-choice" data-icon="⚛">⚛</button>
+            </div>
+          </div>
+
+          <div class="account-actions">
+            <button class="btn-glass btn-sm" id="openAuthModalBtn">Реєстрація / Зміна пошти</button>
+            <button class="btn-glass btn-sm danger" id="logoutBtn">Вийти</button>
+          </div>
+        </div>
+
+        <div class="stats-quad">
+          <div class="glass-module stat-tile">
+            <div class="module-top-line"></div>
+            <div class="stat-num" id="kpiCoursePct">0<span>%</span></div>
+            <div class="stat-label-main">Загальний прогрес</div>
+            <small class="muted" id="kpiCourseSub">0 з 12 тем</small>
+          </div>
+          <div class="glass-module stat-tile">
+            <div class="module-top-line"></div>
+            <div class="stat-num" id="kpiAccuracyPct">0<span>%</span></div>
+            <div class="stat-label-main">Точність тестів</div>
+            <small class="muted">Вірні відповіді</small>
+          </div>
+          <div class="glass-module stat-tile">
+            <div class="module-top-line"></div>
+            <div class="stat-num" id="kpiStreakDays">1<span>дн</span></div>
+            <div class="stat-label-main">Відвідуваність</div>
+            <small class="muted">Активні дні</small>
+          </div>
+          <div class="glass-module stat-tile">
+            <div class="module-top-line"></div>
+            <div class="stat-num" id="kpiAttentionCount">0</div>
+            <div class="stat-label-main">Зони уваги</div>
+            <small class="muted">Теми з помилками</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Два графіки: Прогрес + Відвідуваність -->
+      <div class="analytics-grid">
+        <div class="glass-module chart-card">
+          <div class="module-top-line"></div>
+          <div class="chart-head">
+            <div>
+              <span class="mono-tag">ДИНАМІКА ЗАСВОЄННЯ</span>
+              <h3>Графік прогресу по рівнях</h3>
+            </div>
+            <span class="mono-tag">5 КЛ → ВНЗ</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="progressChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-module chart-card">
+          <div class="module-top-line"></div>
+          <div class="chart-head">
+            <div>
+              <span class="mono-tag">АКТИВНІСТЬ КОРИСТУВАЧА</span>
+              <h3>Графік відвідуваності (7 днів)</h3>
+            </div>
+            <button class="btn-glass btn-sm" id="simulateVisitBtn">+ Сесія сьогодні</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="attendanceChartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-bottom-row">
+        <div class="glass-module weak-card">
+          <div class="module-top-line"></div>
+          <span class="mono-tag">ФОКУС НАВЧАННЯ</span>
+          <h3>Теми, яким потрібно приділити увагу</h3>
+          <ul id="weakTopicsList" class="weak-list"></ul>
+        </div>
+
+        <div class="glass-module history-card">
+          <div class="module-top-line"></div>
+          <span class="mono-tag">ЖУРНАЛ ПРОГРЕСУ</span>
+          <h3>Історія спроб та пояснень помилок</h3>
+          <div id="historyList" class="history-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== МОДАЛЬНЕ ВІКНО РЕЄСТРАЦІЇ ЧЕРЕЗ ПОШТУ ==================== -->
+  <div class="modal-overlay hidden" id="authModal">
+    <div class="glass-module modal-card">
+      <div class="module-top-line"></div>
+      <div class="modal-top">
+        <span class="mono-tag">AETHER // ACCOUNT REGISTRATION</span>
+        <button class="close-btn" id="closeAuthModalBtn">✕</button>
+      </div>
+      <h2>Реєстрація через пошту</h2>
+      <p class="muted">Вкажіть пошту, нікнейм та оберіть іконку профілю, щоб зберегти ваш прогрес та відвідуваність.</p>
+
+      <form id="registerForm" class="auth-form">
+        <label class="field">
+          <span>Електронна пошта (Email)</span>
+          <input type="email" id="regEmailInput" class="hud-input" required placeholder="user@future.ua" />
+        </label>
+        <label class="field">
+          <span>Нікнейм</span>
+          <input type="text" id="regNickInput" class="hud-input" required minlength="2" maxlength="20" placeholder="Наприклад: Nova_Math" />
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input type="password" id="regPassInput" class="hud-input" required minlength="4" placeholder="Мінімум 4 символи" />
+        </label>
+        <div class="field">
+          <span>Іконка профілю</span>
+          <div class="icon-row" id="modalIconPicker">
+            <button type="button" class="icon-choice active" data-icon="◈">◈</button>
+            <button type="button" class="icon-choice" data-icon="∑">∑</button>
+            <button type="button" class="icon-choice" data-icon="∫">∫</button>
+            <button type="button" class="icon-choice" data-icon="π">π</button>
+            <button type="button" class="icon-choice" data-icon="∞">∞</button>
+            <button type="button" class="icon-choice" data-icon="⚛">⚛</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-holo full-w">Зареєструватися →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
